@@ -17,6 +17,8 @@ export default defineConfig(({mode}) => {
     },
     server: {
       port: 8300,
+      // Zeabur / 反向代理域名需在白名单，否则出现 “Blocked request. This host is not allowed”
+      allowedHosts: ['soulcomment.zeabur.app'],
       // IPv6 全地址；多数系统上同时为 IPv4/IPv6 双栈（非仅 0.0.0.0 的纯 IPv4）
       host: '::',
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
@@ -26,6 +28,7 @@ export default defineConfig(({mode}) => {
     preview: {
       port: 8300,
       host: '::',
+      allowedHosts: ['soulcomment.zeabur.app'],
     },
   };
 });
